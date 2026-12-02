@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tilawah — Read the Quran</title>
+<meta name="description" content="Tilawah: read the Quran with word-by-word meaning, beautiful recitation and synced highlighting.">
+<meta name="theme-color" content="#f4f1eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="track">
+    <section class="page" id="p-home" data-i="0"></section>
+    <section class="page" id="p-quran" data-i="1"></section>
+    <section class="page" id="p-search" data-i="2"></section>
+    <section class="page" id="p-settings" data-i="3"></section>
+  </div>
+
+  <nav id="tabbar" class="glass">
+    <div id="pill"></div>
+    <button class="tab" data-t="0" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button class="tab" data-t="1" aria-label="Quran"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span>Quran</span></button>
+    <button class="tab" data-t="2" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></button>
+    <button class="tab" data-t="3" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></button>
+  </nav>
+
+  <!-- Reader -->
+  <div id="reader" aria-hidden="true">
+    <header id="r-head" class="glass">
+      <button id="r-back" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="r-title"><b id="r-name"></b><small id="r-juz"></small></div>
+      <button id="r-layout" class="icon-btn" aria-label="Toggle layout"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <div id="r-page"></div>
+    </header>
+    <div id="r-scroll"><div id="r-body"></div></div>
+    <div id="player" class="glass iri">
+      <button id="pl-play" class="pl-main" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+      <div class="pl-info" id="pl-info"><b id="pl-reciter">Mishari al-Afasy</b><small id="pl-pos">Tap play to listen</small></div>
+      <button id="pl-prev" class="icon-btn sm" aria-label="Previous verse"><svg viewBox="0 0 24 24"><path d="M16 6l-6 6 6 6M8 6v12"/></svg></button>
+      <button id="pl-next" class="icon-btn sm" aria-label="Next verse"><svg viewBox="0 0 24 24"><path d="M8 6l6 6-6 6M16 6v12"/></svg></button>
+      <button id="pl-mic" class="icon-btn sm" aria-label="Follow my recitation (beta)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    </div>
+  </div>
+
+  <div id="backdrop"></div>
+  <div id="sheet" class="glass"><div class="grab"></div><div id="sheet-body"></div></div>
+  <div id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
