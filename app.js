@@ -338,7 +338,7 @@ function setReaderX(x) { R.x = x; reader.style.transform = `translate3d(${x}%,0,
 async function openReader(ch, v = 1) {
   if (!chap(ch)) return;
   if (!R.open) { history.pushState({ reader: 1 }, ''); R.open = true; reader.setAttribute('aria-hidden', 'false'); if (R.anim) R.anim(); R.anim = spring({ from: R.x, to: 0, k: 280, zeta: .92, onUpdate: setReaderX }); }
-  if (R.ch !== ch) { stopAudio(); R.ch = ch; R.verses = []; R.cur = -1; $('#r-name').textContent = chap(ch).name_simple; $('#r-juz').textContent = ''; $('#r-page').textContent = ''; rBody.innerHTML = '<div class="spinner"></div>'; rScroll.scrollTop = 0;
+  if (R.ch !== ch) { stopAudio(); R.anchor = null; R.ch = ch; R.verses = []; R.cur = -1; $('#r-name').textContent = chap(ch).name_simple; $('#r-juz').textContent = ''; $('#r-page').textContent = ''; rBody.innerHTML = '<div class="spinner"></div>'; rScroll.scrollTop = 0;
     try { await loadChapter(ch); } catch { rBody.innerHTML = '<div class="empty">Could not load this surah. Check your connection and try again.</div>'; R.ch = 0; return; }
     if (R.ch !== ch) return;
     renderReader();
@@ -388,7 +388,7 @@ function wordsHTML(v, vi, under) {
 const endMark = v => `<span class="end ${isBm(v.verse_key) ? 'bm' : ''}" data-k="${v.verse_key}"><span>${arNum(v.verse_number)}</span></span>`;
 function renderReader(keep) {
   const c = chap(R.ch); if (!c || !R.verses.length) return;
-  const anchor = keep ? currentTopVerse() : null;
+  const anchor = keep ? currentTopVerse() : null; R.anchor = null;
   let h = `<div class="r-banner"><div class="ar">سُورَةُ ${esc(c.name_arabic)}</div><small>${esc(c.translated_name.name)} · ${c.revelation_place === 'makkah' ? 'Meccan' : 'Medinan'} · ${c.verses_count} verses</small></div>`;
   if (c.bismillah_pre) h += `<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`;
   if (S.layout === 'flow') {
@@ -411,11 +411,12 @@ function verseEl(i) { return rBody.querySelector(`.v[data-i="${i}"]`); }
 function jumpTo(vn, smooth = true) {
   const el = verseEl(vn - 1); if (!el) return;
   const target = vn === 1 ? 0 : el.getBoundingClientRect().top - rScroll.getBoundingClientRect().top + rScroll.scrollTop - 110;
-  if (smooth) scrollToY(rScroll, target); else rScroll.scrollTop = target;
+  R.anchor = null; if (smooth) scrollToY(rScroll, target); else rScroll.scrollTop = target; R.anchor = vn - 1;
   if (vn > 1) { const w = el.querySelector('.w'); if (w) { w.classList.add('sel'); setTimeout(() => w.classList.remove('sel'), 1600); } }
   updateHead();
 }
 function currentTopVerse() {
+  if (R.anchor != null) return R.anchor;
   const top = rScroll.getBoundingClientRect().top + 100;
   for (const el of rBody.querySelectorAll('.v')) { const r = el.getBoundingClientRect(); if (r.bottom > top) return +el.dataset.i; }
   return 0;
@@ -427,7 +428,7 @@ function updateHead() {
   if (R.open) { lastRead = { ch: R.ch, v: v.verse_number }; LS.set('lastRead', lastRead); }
 }
 rScroll.addEventListener('scroll', () => { if (!headRaf) headRaf = requestAnimationFrame(() => { headRaf = 0; updateHead(); }); }, { passive: true });
-let userScrollT = 0; ['touchstart', 'wheel'].forEach(ev => rScroll.addEventListener(ev, () => { userScrollT = Date.now(); if (rScroll._scrollAnim) rScroll._scrollAnim(); }, { passive: true }));
+let userScrollT = 0; ['touchstart', 'wheel'].forEach(ev => rScroll.addEventListener(ev, () => { userScrollT = Date.now(); R.anchor = null; if (rScroll._scrollAnim) rScroll._scrollAnim(); }, { passive: true }));
 let io;
 function observeVerses() {
   if (io) io.disconnect();
